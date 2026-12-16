@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "alan": "Ön yüz",
+    "baslik": "Ön Yüz Geliştirici Stajyeri",
+    "kurum": "Anadolu Yazılım",
+    "sehir": "Ankara",
+    "calisma": "Hibrit",
+    "sonTarih": "15.01.2027"
+  },
+  {
+    "id": 2,
+    "alan": "Arka uç",
+    "baslik": "Junior Backend Geliştirici",
+    "kurum": "Bulut Sistemleri A.Ş.",
+    "sehir": "İstanbul",
+    "calisma": "Uzaktan",
+    "sonTarih": "22.01.2027"
+  },
+  {
+    "id": 3,
+    "alan": "Veri",
+    "baslik": "Veri Analitiği Stajyeri",
+    "kurum": "Fırat Veri Teknolojileri",
+    "sehir": "İzmir",
+    "calisma": "Ofis",
+    "sonTarih": "30.01.2027"
+  },
+  {
+    "id": 4,
+    "alan": "Mobil",
+    "baslik": "Flutter Mobil Uygulama Stajyeri",
+    "kurum": "Kuzey Dijital",
+    "sehir": "Bursa",
+    "calisma": "Uzaktans",
+    "sonTarih": "05.02.2027"
+  },
+  {
+    "id": 5,
+    "alan": "Ön yüz",
+    "baslik": "Web Arayüz Tasarım ve CSS Stajyeri",
+    "kurum": "Marmara Stüdyo",
+    "sehir": "İstanbul",
+    "calisma": "Hibrit",
+    "sonTarih": "12.02.2027"
+  },
+  {
+    "id": 6,
+    "alan": "Veri",
+    "baslik": "Yapay Zekâ ve Veri Mühendisliği Stajyeri",
+    "kurum": "Doğu Teknoloji Lab",
+    "sehir": "Erzurum",
+    "calisma": "Hibrit",
+    "sonTarih": "20.02.2027"
+  }
+]
