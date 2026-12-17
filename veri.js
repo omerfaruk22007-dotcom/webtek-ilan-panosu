@@ -4,4 +4,5 @@ export async function ilanlariGetir(adres) {
     throw new Error("HTTP " + yanit.status);
   }
   return await yanit.json();
+  
 }
