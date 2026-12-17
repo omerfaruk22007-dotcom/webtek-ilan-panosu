@@ -67,6 +67,120 @@ h2 {
   padding-bottom: 0.5rem;
 }
 
+.bolum-ust {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 2px solid var(--ana-acik);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.bolum-ust h2 {
+  margin: 0;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+#liste-sayisi {
+  background-color: var(--ana-acik);
+  color: var(--ana);
+  font-weight: 700;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+.filtreler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  align-items: end;
+}
+
+.filtreler label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-weight: 600;
+  flex: 1 1 200px;
+}
+
+.filtreler input,
+.filtreler select {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font: inherit;
+}
+
+#durum {
+  font-size: 0.95rem;
+  color: #475569;
+  margin: 0 0 1rem 0;
+}
+
+#durum[data-durum="hata"] {
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+#ilanlar {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.ilan-karti {
+  border: 1px solid var(--kenarlik);
+  border-radius: 8px;
+  padding: 1rem;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.ilan-karti h3 {
+  margin: 0.25rem 0;
+  font-size: 1.1rem;
+}
+
+.ilan-karti p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.etiket {
+  display: inline-block;
+  align-self: flex-start;
+  background-color: var(--ana-acik);
+  color: var(--ana);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+.basvur {
+  margin-top: auto;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.9rem;
+  align-self: flex-start;
+}
+
+.basvur.ekli {
+  background-color: #ffffff;
+  color: var(--ana);
+  border: 1px solid var(--ana);
+}
+
 form div {
   margin-bottom: 1rem;
 }
@@ -121,129 +235,4 @@ footer {
   padding: 1rem;
   color: #6b7280;
   font-size: 0.9rem;
-}
-
-.filtreler {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-bottom: 1rem;
-  align-items: end;
-}
-
-.filtreler label {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  font-weight: 600;
-  flex: 1 1 200px;
-}
-
-.filtreler input,
-.filtreler select {
-  padding: 0.55rem 0.7rem;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  font: inherit;
-}
-
-#ilan-sayisi {
-  font-size: 0.9rem;
-  color: #475569;
-  margin-bottom: 1rem;
-}
-#ilanlar {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1rem;
-}
-
-.ilan-karti {
-  border: 1px solid var(--kenarlik);
-  border-radius: 8px;
-  padding: 1rem;
-  background-color: #ffffff;
-}
-
-.ilan-karti h3 {
-  margin: 0.5rem 0;
-  font-size: 1.1rem;
-}
-
-.ilan-karti p {
-  margin: 0.25rem 0;
-  font-size: 0.95rem;
-}
-
-.etiket {
-  display: inline-block;
-  background-color: var(--ana-acik);
-  color: var(--ana);
-  font-size: 0.8rem;
-  font-weight: 700;
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
-}
-.bolum-ust {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.75rem;
-  border-bottom: 2px solid var(--ana-acik);
-  margin-bottom: 1rem;
-  padding-bottom: 0.5rem;
-}
-
-.bolum-ust h2 {
-  margin: 0;
-  border-bottom: none;
-  padding-bottom: 0;
-}
-
-#liste-sayisi {
-  background-color: var(--ana-acik);
-  color: var(--ana);
-  font-weight: 700;
-  padding: 0.3rem 0.75rem;
-  border-radius: 999px;
-  font-size: 0.9rem;
-}
-
-#ilanlar {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1rem;
-}
-
-.ilan-karti {
-  border: 1px solid var(--kenarlik);
-  border-radius: 8px;
-  padding: 1rem;
-  background-color: #ffffff;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
-.ilan-karti h3 {
-  margin: 0.25rem 0;
-  font-size: 1.1rem;
-}
-
-.ilan-karti p {
-  margin: 0;
-  font-size: 0.95rem;
-}
-
-.ilan-karti .basvur {
-  margin-top: auto;
-  padding-top: 0.5rem;
-  align-self: flex-start;
 }
