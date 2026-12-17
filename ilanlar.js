@@ -71,7 +71,7 @@ function ilanlariFiltrele() {
 async function ilanlariYukle() {
   const liste = document.getElementById("ilanlar");
   if (!liste) return;
-
+ 
   liste.textContent = "İlanlar yükleniyor...";
 
   try {

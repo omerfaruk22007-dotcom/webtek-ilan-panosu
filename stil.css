@@ -122,3 +122,33 @@ footer {
   color: #6b7280;
   font-size: 0.9rem;
 }
+
+.filtreler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  align-items: end;
+}
+
+.filtreler label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-weight: 600;
+  flex: 1 1 200px;
+}
+
+.filtreler input,
+.filtreler select {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font: inherit;
+}
+
+#ilan-sayisi {
+  font-size: 0.9rem;
+  color: #475569;
+  margin-bottom: 1rem;
+}
