@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "alan": "on-yuz",
+    "pozisyon": "Ön Yüz Geliştirici Stajyeri",
+    "firma": "Anadolu Yazılım",
+    "sehir": "Ankara",
+    "calisma": "Hibrit",
+    "sonTarih": "15.01.2027"
+  },
+  {
+    "id": 2,
+    "alan": "arka-uc",
+    "pozisyon": "Junior Backend Geliştirici",
+    "firma": "Bulut Sistemleri A.Ş.",
+    "sehir": "İstanbul",
+    "calisma": "Uzaktan",
+    "sonTarih": "22.01.2027"
+  },
+  {
+    "id": 3,
+    "alan": "veri",
+    "pozisyon": "Veri Analitiği Stajyeri",
+    "firma": "Fırat Veri Teknolojileri",
+    "sehir": "İzmir",
+    "calisma": "Ofis",
+    "sonTarih": "30.01.2027"
+  },
+  {
+    "id": 4,
+    "alan": "sistem",
+    "pozisyon": "Linux ve Ağ Sistemleri Stajyeri",
+    "firma": "Kuzey Dijital",
+    "sehir": "Bursa",
+    "calisma": "Uzaktan",
+    "sonTarih": "05.02.2027"
+  },
+  {
+    "id": 5,
+    "alan": "on-yuz",
+    "pozisyon": "Web Arayüz ve CSS Stajyeri",
+    "firma": "Marmara Stüdyo",
+    "sehir": "İstanbul",
+    "calisma": "Hibrit",
+    "sonTarih": "12.02.2027"
+  },
+  {
+    "id": 6,
+    "alan": "veri",
+    "pozisyon": "Veri Mühendisliği Stajyeri",
+    "firma": "Doğu Teknoloji Lab",
+    "sehir": "Erzurum",
+    "calisma": "Hibrit",
+    "sonTarih": "20.02.2027"
+  },
+  {
+    "id": 7,
+    "alan": "arka-uc",
+    "pozisyon": "API ve Mikroservis Stajyeri",
+    "firma": "Sakarya Bilişim",
+    "sehir": "Sakarya",
+    "calisma": "Ofis",
+    "sonTarih": "25.02.2027"
+  },
+  {
+    "id": 8,
+    "alan": "sistem",
+    "pozisyon": "DevOps ve Bulut Altyapı Stajyeri",
+    "firma": "Ege Altyapı Sistemleri",
+    "sehir": "İzmir",
+    "calisma": "Uzaktan",
+    "sonTarih": "01.03.2027"
+  },
+  {
+    "id": 9,
+    "alan": "on-yuz",
+    "pozisyon": "Erişilebilirlik ve UI Stajyeri",
+    "firma": "Yıldız Web Atölyesi",
+    "sehir": "Kocaeli",
+    "calisma": "Hibrit",
+    "sonTarih": "10.03.2027"
+  },
+  {
+    "id": 10,
+    "alan": "veri",
+    "pozisyon": "Makine Öğrenmesi Stajyeri",
+    "firma": "Poyraz Analitik",
+    "sehir": "Ankara",
+    "calisma": "Uzaktan",
+    "sonTarih": "18.03.2027"
+  }
+]
