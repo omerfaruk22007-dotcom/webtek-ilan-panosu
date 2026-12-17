@@ -3,6 +3,7 @@ import { ilanlariGetir } from "./veri.js";
 const ADRES = "ilanlar.json";
 const ANAHTAR = "basvuracaklarim";
 
+
 const ALAN_ADLARI = {
   "on-yuz": "Ön yüz",
   "arka-uc": "Arka uç",
