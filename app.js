@@ -1,38 +1,78 @@
+import { ilanlariGetir } from "./veri.js";
+
+const ADRES = "ilanlar.json";
+const ANAHTAR = "basvuracaklarim";
+
+const ALAN_ADLARI = {
+  "on-yuz": "Ön yüz",
+  "arka-uc": "Arka uç",
+  "veri": "Veri",
+  "sistem": "Sistem"
+};
+
+const durumEl = document.getElementById("durum");
+const listeEl = document.getElementById("ilanlar");
+const alanEl = document.getElementById("alan");
+const aramaEl = document.getElementById("arama");
+const listeSayisiEl = document.getElementById("liste-sayisi");
+
 let tumIlanlar = [];
+let basvuracaklarim = listeyiOku();
 
-function ilanlariCiz(ilanListesi) {
-  const liste = document.getElementById("ilanlar");
-  const sayac = document.getElementById("ilan-sayisi");
-  if (!liste) return;
-
-  liste.textContent = "";
-
-  if (sayac) {
-    sayac.textContent = `${ilanListesi.length} ilan gösteriliyor.`;
+function listeyiOku() {
+  try {
+    const kayit = localStorage.getItem(ANAHTAR);
+    const dizi = kayit ? JSON.parse(kayit) : [];
+    return Array.isArray(dizi) ? dizi.map(Number) : [];
+  } catch {
+    return [];
   }
+}
 
-  if (ilanListesi.length === 0) {
-    const bos = document.createElement("li");
-    bos.textContent = "Arama kriterlerine uygun ilan bulunamadı.";
-    liste.appendChild(bos);
+function listeyiKaydet() {
+  localStorage.setItem(ANAHTAR, JSON.stringify(basvuracaklarim));
+}
+
+function sayaciGuncelle() {
+  if (listeSayisiEl) {
+    listeSayisiEl.textContent = `Başvuracaklarım: ${basvuracaklarim.length}`;
+  }
+}
+
+function durum(tip, metin) {
+  if (!durumEl) return;
+  durumEl.dataset.durum = tip;
+  durumEl.textContent = metin;
+}
+
+function ciz(liste) {
+  listeEl.textContent = "";
+
+  if (liste.length === 0) {
+    durum("bos", "Arama kriterlerine uygun ilan bulunamadı.");
     return;
   }
 
-  ilanListesi.forEach((ilan) => {
+  durum("veri", `${liste.length} ilan gösteriliyor.`);
+
+  liste.forEach((ilan) => {
+    const id = Number(ilan.id);
+    const listede = basvuracaklarim.includes(id);
+
     const kart = document.createElement("li");
     kart.className = "ilan-karti";
 
     const etiket = document.createElement("span");
     etiket.className = "etiket";
-    etiket.textContent = ilan.alan;
+    etiket.textContent = ALAN_ADLARI[ilan.alan] || ilan.alan;
 
     const baslik = document.createElement("h3");
-    baslik.textContent = ilan.baslik;
+    baslik.textContent = ilan.pozisyon;
 
-    const kurum = document.createElement("p");
-    const kurumEtiket = document.createElement("strong");
-    kurumEtiket.textContent = "Kurum: ";
-    kurum.append(kurumEtiket, ilan.kurum);
+    const firma = document.createElement("p");
+    const firmaEtiket = document.createElement("strong");
+    firmaEtiket.textContent = "Firma: ";
+    firma.append(firmaEtiket, ilan.firma);
 
     const sehir = document.createElement("p");
     const sehirEtiket = document.createElement("strong");
@@ -44,52 +84,60 @@ function ilanlariCiz(ilanListesi) {
     tarihEtiket.textContent = "Son tarih: ";
     tarih.append(tarihEtiket, ilan.sonTarih);
 
-    kart.append(etiket, baslik, kurum, sehir, tarih);
-    liste.appendChild(kart);
+    const dugme = document.createElement("button");
+    dugme.type = "button";
+    dugme.className = listede ? "basvur ekli" : "basvur";
+    dugme.dataset.id = String(id);
+    dugme.textContent = listede ? "Listemden çıkar" : "Listeme ekle";
+
+    kart.append(etiket, baslik, firma, sehir, tarih, dugme);
+    listeEl.appendChild(kart);
   });
 }
 
-function ilanlariFiltrele() {
-  const aramaKutusu = document.getElementById("arama");
-  const alanSecim = document.getElementById("alan-filtre");
-
-  const aranan = (aramaKutusu?.value || "").trim().toLocaleLowerCase("tr");
-  const seciliAlan = alanSecim?.value || "";
+function suzVeCiz() {
+  const seciliAlan = alanEl?.value || "";
+  const aranan = (aramaEl?.value || "").trim().toLocaleLowerCase("tr");
 
   const suzulenler = tumIlanlar.filter((ilan) => {
     const alanUygun = seciliAlan === "" || ilan.alan === seciliAlan;
-    const metin = `${ilan.baslik} ${ilan.kurum} ${ilan.sehir} ${ilan.calisma}`
-      .toLocaleLowerCase("tr");
+    const metin = `${ilan.pozisyon} ${ilan.firma}`.toLocaleLowerCase("tr");
     const aramaUygun = aranan === "" || metin.includes(aranan);
-
     return alanUygun && aramaUygun;
   });
 
-  ilanlariCiz(suzulenler);
+  ciz(suzulenler);
 }
 
-async function ilanlariYukle() {
-  const liste = document.getElementById("ilanlar");
-  if (!liste) return;
- 
-  liste.textContent = "İlanlar yükleniyor...";
+listeEl.addEventListener("click", (olay) => {
+  const dugme = olay.target.closest("button.basvur");
+  if (!dugme) return;
+
+  const id = Number(dugme.dataset.id);
+  if (basvuracaklarim.includes(id)) {
+    basvuracaklarim = basvuracaklarim.filter((item) => item !== id);
+  } else {
+    basvuracaklarim.push(id);
+  }
+
+  listeyiKaydet();
+  sayaciGuncelle();
+  suzVeCiz();
+});
+
+alanEl?.addEventListener("change", suzVeCiz);
+aramaEl?.addEventListener("input", suzVeCiz);
+
+async function baslat() {
+  sayaciGuncelle();
+  durum("yukleniyor", "İlanlar yükleniyor...");
 
   try {
-    const yanit = await fetch("ilanlar.json");
-    if (!yanit.ok) {
-      throw new Error("Dosya okunamadı: HTTP " + yanit.status);
-    }
-
-    tumIlanlar = await yanit.json();
-    ilanlariCiz(tumIlanlar);
+    tumIlanlar = await ilanlariGetir(ADRES);
+    suzVeCiz();
   } catch (hata) {
-    liste.textContent =
-      "İlanlar yüklenemedi. Sayfayı yerel sunucu veya GitHub Pages üzerinden açın.";
-    console.error("İlan yükleme hatası:", hata);
+    durum("hata", "İlanlar yüklenemedi: " + hata.message);
   }
 }
 
-document.getElementById("arama")?.addEventListener("input", ilanlariFiltrele);
-document.getElementById("alan-filtre")?.addEventListener("change", ilanlariFiltrele);
-
-ilanlariYukle();
+baslat();
