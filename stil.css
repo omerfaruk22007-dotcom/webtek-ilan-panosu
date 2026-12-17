@@ -125,15 +125,15 @@ footer {
 <div class="filtreler" role="search">
   <label>
     Ara:
-    <input type="search" id="arama" placeholder="Baþlýk, kurum veya þehir...">
+    <input type="search" id="arama" placeholder="BaÃ¾lÃ½k, kurum veya Ã¾ehir...">
   </label>
 
   <label>
     Alan:
     <select id="alan-filtre">
-      <option value="">Tümü</option>
-      <option value="Ön yüz">Ön yüz</option>
-      <option value="Arka uç">Arka uç</option>
+      <option value="">TÃ¼mÃ¼</option>
+      <option value="Ã–n yÃ¼z">Ã–n yÃ¼z</option>
+      <option value="Arka uÃ§">Arka uÃ§</option>
       <option value="Veri">Veri</option>
       <option value="Mobil">Mobil</option>
     </select>
