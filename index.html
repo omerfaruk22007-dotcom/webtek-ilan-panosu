@@ -22,6 +22,24 @@
 			<section id="ilanlar-bolumu">
 				<h2>Güncel İlanlar</h2>
 				<p id="durum" role="status"></p>
+				<div class="filtreler" role="search">
+					<label>
+						Ara:
+						<input type="search" id="arama" placeholder="Başlık, kurum veya şehir...">
+  </label>
+
+					<label>
+						Alan:
+						<select id="alan-filtre">
+							<option value="">Tümü</option>
+							<option value="Ön yüz">Ön yüz</option>
+							<option value="Arka uç">Arka uç</option>
+							<option value="Veri">Veri</option>
+							<option value="Mobil">Mobil</option>
+						</select>
+					</label>
+				</div>
+				<p id="ilan-sayisi" aria-live="polite"></p>
 				<ul id="ilanlar"></ul>
 			</section>
 
