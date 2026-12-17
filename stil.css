@@ -152,3 +152,38 @@ footer {
   color: #475569;
   margin-bottom: 1rem;
 }
+#ilanlar {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.ilan-karti {
+  border: 1px solid var(--kenarlik);
+  border-radius: 8px;
+  padding: 1rem;
+  background-color: #ffffff;
+}
+
+.ilan-karti h3 {
+  margin: 0.5rem 0;
+  font-size: 1.1rem;
+}
+
+.ilan-karti p {
+  margin: 0.25rem 0;
+  font-size: 0.95rem;
+}
+
+.etiket {
+  display: inline-block;
+  background-color: var(--ana-acik);
+  color: var(--ana);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
